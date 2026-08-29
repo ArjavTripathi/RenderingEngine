@@ -1,8 +1,11 @@
 CXX := c++
 CXXFLAGS := -std=c++17 -O2 -Wall -Wextra
 
+INCDIRS := Utility Vectors WorldObjects
+CXXFLAGS += $(addprefix -I,$(INCDIRS))
+
 TARGET := raytracer
-SOURCES := main.cpp Vec3.cpp Ray.cpp Color.cpp hittable.cpp hittable_list.cpp sphere.cpp
+SOURCES := main.cpp $(wildcard Utility/*.cpp Vectors/*.cpp WorldObjects/*.cpp)
 OBJECTS := $(SOURCES:.cpp=.o)
 
 .PHONY: all run clean

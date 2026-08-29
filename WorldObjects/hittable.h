@@ -1,6 +1,7 @@
 #pragma once
 
 #include "Ray.h"
+#include "interval.h"
 
 class hitRecord {
     public:
@@ -15,6 +16,6 @@ class hitRecord {
 class hittable {
     public:
         virtual ~hittable() = default;
-        virtual bool hit(const ray& r, double raytmin, double raytmax, hitRecord& rec) const = 0;
+        virtual bool hit(const ray& r, interval rayt, hitRecord& rec) const = 0;
 };
 

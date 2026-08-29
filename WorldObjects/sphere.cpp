@@ -2,7 +2,7 @@
 
 sphere::sphere(point3 cen, double r) : center(cen), radius(std::fmax(0.0, r)) {}
 
-bool sphere::hit(const ray& r, double raytmin, double raytmax, hitRecord& rec) const {
+bool sphere::hit(const ray& r, interval rayt, hitRecord& rec) const {
     vec3 oc = center - r.getOrigin();
     auto a = r.getDirection().lengthSquared();
     auto h = dot(r.getDirection(), oc);
@@ -14,11 +14,11 @@ bool sphere::hit(const ray& r, double raytmin, double raytmax, hitRecord& rec) c
     } 
 
     auto sqrtd = std::sqrt(discriminant);
-
     auto root = (h - sqrtd) / a;
-    if (root < raytmin || root > raytmax) {
+    
+    if (!rayt.surrounds(root)) {
         root = (h + sqrtd) / a;
-        if (root < raytmin || root > raytmax) {
+        if (!rayt.surrounds(root)) {
             return false;
         }
     }

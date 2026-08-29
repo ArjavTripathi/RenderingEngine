@@ -9,13 +9,13 @@ void hittable_list::clear() {
     objects.clear();
 }
 
-bool hittable_list::hit(const ray& r, double raytmin, double raytmax, hitRecord& rec) const {
+bool hittable_list::hit(const ray& r, interval rayt, hitRecord& rec) const {
     hitRecord temp_rec;
         bool hit_anything = false;
-        auto closest_so_far = raytmax;
+        auto closest_so_far = rayt.max;
 
         for (const auto& object : objects) {
-            if (object->hit(r, raytmin, closest_so_far, temp_rec)) {
+            if (object->hit(r, interval(rayt.min, closest_so_far), temp_rec)) {
                 hit_anything = true;
                 closest_so_far = temp_rec.t;
                 rec = temp_rec;
