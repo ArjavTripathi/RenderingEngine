@@ -1,5 +1,6 @@
 .DS_Store
 
 *.o
+*.d
 raytracer
 *.png
