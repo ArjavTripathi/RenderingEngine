@@ -4,3 +4,5 @@
 *.d
 raytracer
 *.png
+.vscode/** 
+settings.json
