@@ -60,6 +60,14 @@ Vec3 Vec3::normalize() const {
     return Vec3(x_ / len, y_ / len, z_ / len);
 }
 
+Vec3 cross(const Vec3& a, const Vec3& b) {
+    return Vec3(
+        a.y() * b.z() - a.z() * b.y(),
+        a.z() * b.x() - a.x() * b.z(),
+        a.x() * b.y() - a.y() * b.x()
+    );
+}
+
 double Vec3::x() const { return x_; }
 double Vec3::y() const { return y_; }
 double Vec3::z() const { return z_; }

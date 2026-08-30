@@ -23,7 +23,8 @@ class Vec3 {
         friend double dot(const Vec3& a, const Vec3& b);
         friend std::ostream& operator<<(std::ostream& os, const Vec3& vec);
         friend Vec3 operator*(double scalar, const Vec3& vec);
-};
+        friend Vec3 cross(const Vec3& a, const Vec3& b);
+    };
 
 using Point3 = Vec3; // 3D point
 using point3 = Vec3;
