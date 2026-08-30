@@ -42,6 +42,4 @@ bool triangle::hit(const ray& r, interval rayt, hitRecord& rec) const {
     rec.set_face_normal(r, outward_normal); 
 
     return true;
-
-
 }
