@@ -1,19 +1,19 @@
 #include "Color.h"
 
 #include <algorithm>
+#include "interval.h"
 
-void write_color(unsigned char* pixel, const color& pixel_color) {
+void write_color(std::ostream& out, const color& pixel_color) {
     auto r = pixel_color.x();
     auto g = pixel_color.y();
     auto b = pixel_color.z();
 
-    r = std::clamp(r, 0.0, 0.999);
-    g = std::clamp(g, 0.0, 0.999);
-    b = std::clamp(b, 0.0, 0.999);
+    static const interval intensity(0.000, 0.999);
+    int rbyte = int(256 * intensity.clamp(r));
+    int gbyte = int(256 * intensity.clamp(g));
+    int bbyte = int(256 * intensity.clamp(b));
 
-    pixel[0] = static_cast<unsigned char>(256 * r);
-    pixel[1] = static_cast<unsigned char>(256 * g);
-    pixel[2] = static_cast<unsigned char>(256 * b);
+    out << rbyte << ' ' << gbyte << ' ' << bbyte << '\n';
 }
 
 
