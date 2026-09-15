@@ -6,3 +6,5 @@ raytracer
 *.png
 .vscode/** 
 settings.json
+
+compile_commands.json

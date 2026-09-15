@@ -1,5 +1,7 @@
 #include "sphere.h"
 
+#include <cmath>
+
 sphere::sphere(point3 cen, double r) : center(cen), radius(std::fmax(0.0, r)) {}
 
 bool sphere::hit(const ray& r, interval rayt, hitRecord& rec) const {

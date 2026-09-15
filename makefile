@@ -1,4 +1,5 @@
 CXX := c++
+# Default flags (Release)
 CXXFLAGS := -std=c++17 -O2 -Wall -Wextra -MMD -MP
 
 INCDIRS := Utility Vectors WorldObjects
@@ -9,9 +10,15 @@ SOURCES := main.cpp $(wildcard Utility/*.cpp Vectors/*.cpp WorldObjects/*.cpp)
 OBJECTS := $(SOURCES:.cpp=.o)
 DEPS := $(OBJECTS:.o=.d)
 
-.PHONY: all run clean
+.PHONY: all run clean debug release
 
 all: $(TARGET)
+
+# Override flags for debug and build
+debug: CXXFLAGS := -std=c++17 -g -O0 -Wall -Wextra -MMD -MP $(addprefix -I,$(INCDIRS))
+debug: clean $(TARGET)
+
+release: clean all
 
 $(TARGET): $(OBJECTS)
 	$(CXX) $(CXXFLAGS) -o $@ $^
