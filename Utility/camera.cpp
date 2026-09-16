@@ -55,7 +55,8 @@ void camera::render(const hittable& world) {
                 ray r = get_ray(i, j);
                 pixel_color = pixel_color + ray_color(r, world);
             }
-            write_color(std::cout, pixel_samples_scale * pixel_color);
+            int pixel_index = (j * image_width + i) * channels;
+            write_color(&pixels[pixel_index], pixel_samples_scale * pixel_color);
         }
     }
 
