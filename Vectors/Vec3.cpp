@@ -1,4 +1,5 @@
 #include "Vec3.h"
+#include "utilityfunctions.h"
 
 #include <cmath>
 #include <stdexcept>
@@ -71,3 +72,12 @@ Vec3 cross(const Vec3& a, const Vec3& b) {
 double Vec3::x() const { return x_; }
 double Vec3::y() const { return y_; }
 double Vec3::z() const { return z_; }
+
+
+Vec3 Vec3::random() {
+    return vec3(random_double(), random_double(), random_double());
+}
+
+Vec3 Vec3::random(double min, double max) {
+    return vec3(random_double(min,max), random_double(min,max), random_double(min,max));
+}

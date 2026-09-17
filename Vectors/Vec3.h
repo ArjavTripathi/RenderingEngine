@@ -24,6 +24,9 @@ class Vec3 {
         friend std::ostream& operator<<(std::ostream& os, const Vec3& vec);
         friend Vec3 operator*(double scalar, const Vec3& vec);
         friend Vec3 cross(const Vec3& a, const Vec3& b);
+
+        static Vec3 random();
+        static Vec3 random(double min, double max);
     };
 
 using Point3 = Vec3; // 3D point
