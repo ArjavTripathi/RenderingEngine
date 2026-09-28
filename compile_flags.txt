@@ -1,0 +1,6 @@
+-std=c++17
+-Wall
+-Wextra
+-IUtility
+-IVectors
+-IWorldObjects
