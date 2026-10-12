@@ -3,10 +3,12 @@
 
 void hittable_list::add(shared_ptr<hittable> object) {
     objects.push_back(object);
+    bbox = aabb(bbox, object->bounding_box());
 }
 
 void hittable_list::clear() {
     objects.clear();
+    bbox = aabb();
 }
 
 bool hittable_list::hit(const ray& r, interval rayt, hitRecord& rec) const {

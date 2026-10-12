@@ -3,28 +3,37 @@
 #include <algorithm>
 #include "interval.h"
 
-void write_color(std::ostream& out, const color& pixel_color) {
-    auto r = pixel_color.x();
-    auto g = pixel_color.y();
-    auto b = pixel_color.z();
+#include <cmath>
+
+double linear_to_gamma(double linear_component) {
+    return linear_component > 0 ? std::sqrt(linear_component) : 0;
+}
+
+static void to_bytes(const color& pixel_color, int& rbyte, int& gbyte, int& bbyte) {
+    auto r = linear_to_gamma(pixel_color.x());
+    auto g = linear_to_gamma(pixel_color.y());
+    auto b = linear_to_gamma(pixel_color.z());
 
     static const interval intensity(0.000, 0.999);
-    int rbyte = int(256 * intensity.clamp(r));
-    int gbyte = int(256 * intensity.clamp(g));
-    int bbyte = int(256 * intensity.clamp(b));
+    rbyte = int(256 * intensity.clamp(r));
+    gbyte = int(256 * intensity.clamp(g));
+    bbyte = int(256 * intensity.clamp(b));
+}
+
+void write_color(unsigned char* out, const color& pixel_color) {
+    int rbyte, gbyte, bbyte;
+    to_bytes(pixel_color, rbyte, gbyte, bbyte);
+    out[0] = (unsigned char)rbyte;
+    out[1] = (unsigned char)gbyte;
+    out[2] = (unsigned char)bbyte;
+}
+
+void write_color(std::ostream& out, const color& pixel_color) {
+    int rbyte, gbyte, bbyte;
+    to_bytes(pixel_color, rbyte, gbyte, bbyte);
 
     out << rbyte << ' ' << gbyte << ' ' << bbyte << '\n';
 }
 
-void write_color(unsigned char* dest, const color& pixel_color) {
-    auto r = pixel_color.x();
-    auto g = pixel_color.y();
-    auto b = pixel_color.z();
-
-    static const interval intensity(0.000, 0.999);
-    dest[0] = static_cast<unsigned char>(256 * intensity.clamp(r));
-    dest[1] = static_cast<unsigned char>(256 * intensity.clamp(g));
-    dest[2] = static_cast<unsigned char>(256 * intensity.clamp(b));
-}
 
 

@@ -16,7 +16,11 @@ class hittable_list : public hittable {
         void add(shared_ptr<hittable> object);
 
         virtual bool hit(const ray& r, interval rayt, hitRecord& rec) const override;
+        virtual aabb bounding_box() const override { return bbox; }
 
     public:
         std::vector<shared_ptr<hittable>> objects;
+
+    private:
+        aabb bbox;
 };
