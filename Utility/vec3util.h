@@ -22,6 +22,18 @@ inline vec3 random_unit_vector() {
     }
 }
 
+inline vec3 random_cosine_direction() {
+    auto r1 = random_double();
+    auto r2 = random_double();
+
+    auto phi = 2 * pi * r1;
+    auto x = std::cos(phi) * std::sqrt(r2);
+    auto y = std::sin(phi) * std::sqrt(r2);
+    auto z = std::sqrt(1 - r2);
+
+    return vec3(x, y, z);
+}
+
 inline vec3 random_in_unit_disk() {
     while (true) {
         auto p = vec3(random_double(-1, 1), random_double(-1, 1), 0);
@@ -45,9 +57,6 @@ inline vec3 refract(const vec3& uv, const vec3& n, double etai_over_etat) {
     return r_out_perp + r_out_parallel;
 }
 
-// Maps a point on the unit sphere (centered at the origin) to texture coordinates.
-//   u: angle around the Y axis from X=-1, in [0,1]
-//   v: angle from Y=-1 to Y=+1, in [0,1]
 inline void sphere_uv(const point3& p, double& u, double& v) {
     auto theta = std::acos(std::fmax(-1.0, std::fmin(1.0, -p.y())));
     auto phi = std::atan2(-p.z(), p.x()) + pi;

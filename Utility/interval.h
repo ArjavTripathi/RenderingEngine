@@ -16,4 +16,3 @@ class interval {
 
         static const interval empty, universe;
 };
-

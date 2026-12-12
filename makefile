@@ -1,6 +1,6 @@
 CXX := c++
 # Default flags (Release)
-CXXFLAGS := -std=c++17 -O2 -Wall -Wextra -MMD -MP
+CXXFLAGS := -std=c++17 -O2 -Wall -Wextra -MMD -MP -pthread
 
 INCDIRS := Utility Vectors WorldObjects
 CXXFLAGS += $(addprefix -I,$(INCDIRS))
@@ -15,7 +15,7 @@ DEPS := $(OBJECTS:.o=.d)
 all: $(TARGET)
 
 # Override flags for debug and build
-debug: CXXFLAGS := -std=c++17 -g -O0 -Wall -Wextra -MMD -MP $(addprefix -I,$(INCDIRS))
+debug: CXXFLAGS := -std=c++17 -g -O0 -Wall -Wextra -MMD -MP -pthread $(addprefix -I,$(INCDIRS))
 debug: clean $(TARGET)
 
 release: clean all
@@ -30,6 +30,6 @@ run: $(TARGET)
 	./$(TARGET)
 
 clean:
-	rm -f $(OBJECTS) $(DEPS) $(TARGET) image.png
+	rm -f $(OBJECTS) $(DEPS) $(TARGET) image.png image.hdr
 
 -include $(DEPS)

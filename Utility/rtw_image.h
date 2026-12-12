@@ -2,8 +2,6 @@
 
 #include <string>
 
-// Loads an image (LDR or Radiance .hdr) into linear-light float pixels.
-// LDR formats are converted from sRGB-ish gamma to linear on load.
 class rtw_image {
     public:
         rtw_image() {}
@@ -18,7 +16,6 @@ class rtw_image {
         int width() const { return image_width; }
         int height() const { return image_height; }
 
-        // Returns three linear floats for pixel (x, y); coordinates are clamped.
         const float* pixel_data(int x, int y) const;
 
     private:

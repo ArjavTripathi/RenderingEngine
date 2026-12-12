@@ -22,7 +22,6 @@ bvh_node::bvh_node(std::vector<std::shared_ptr<hittable>>& objects, size_t start
         left = objects[start];
         right = objects[start + 1];
     } else {
-        // Median split along the longest axis.
         auto mid = start + object_span / 2;
         std::nth_element(objects.begin() + start, objects.begin() + mid, objects.begin() + end, comparator);
 

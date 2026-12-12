@@ -1,6 +1,7 @@
 #pragma once
 
 #include "Color.h"
+#include "perlin.h"
 #include "rtw_image.h"
 
 #include <memory>
@@ -9,7 +10,6 @@
 class texture {
     public:
         virtual ~texture() = default;
-        // (u, v) are surface coordinates in [0,1], p is the hit point.
         virtual color value(double u, double v, const point3& p) const = 0;
 };
 
@@ -24,7 +24,6 @@ class solid_color : public texture {
         color albedo;
 };
 
-// 3D checker pattern: alternates between two textures in space.
 class checker_texture : public texture {
     public:
         checker_texture(double scale, std::shared_ptr<texture> even, std::shared_ptr<texture> odd);
@@ -46,4 +45,17 @@ class image_texture : public texture {
 
     private:
         rtw_image image;
+};
+
+class noise_texture : public texture {
+    public:
+        noise_texture(double scale, double feature_scale = 1.0)
+            : scale(scale), feature_scale(feature_scale) {}
+
+        color value(double u, double v, const point3& p) const override;
+
+    private:
+        perlin noise;
+        double scale;
+        double feature_scale;
 };

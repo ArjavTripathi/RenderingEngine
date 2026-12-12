@@ -16,14 +16,12 @@ struct face_vertex {
     int vn = -1;
 };
 
-// Resolves a 1-based (or negative, relative) OBJ index to a 0-based one.
 int resolve_index(int idx, size_t count) {
     if (idx > 0) return idx - 1;
     if (idx < 0) return int(count) + idx;
     return -1;
 }
 
-// Parses "v", "v/vt", "v//vn" or "v/vt/vn".
 face_vertex parse_face_vertex(const std::string& token, size_t nv, size_t nvt, size_t nvn) {
     face_vertex fv;
     int idx[3] = {0, 0, 0};
@@ -44,7 +42,7 @@ face_vertex parse_face_vertex(const std::string& token, size_t nv, size_t nvt, s
     return fv;
 }
 
-} // namespace
+}
 
 std::shared_ptr<hittable> load_obj(const std::string& filename, std::shared_ptr<material> mat,
                                    double scale, const vec3& offset) {
@@ -52,7 +50,7 @@ std::shared_ptr<hittable> load_obj(const std::string& filename, std::shared_ptr<
     if (!file) throw std::runtime_error("load_obj: cannot open '" + filename + "'");
 
     std::vector<point3> positions;
-    std::vector<vec3> uvs; // (u, v, unused)
+    std::vector<vec3> uvs;
     std::vector<vec3> normals;
     std::vector<std::shared_ptr<hittable>> triangles;
 

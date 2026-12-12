@@ -20,15 +20,18 @@ color checker_texture::value(double u, double v, const point3& p) const {
 }
 
 color image_texture::value(double u, double v, const point3& p) const {
-    // No texture data: return solid cyan as a debugging aid.
     if (image.height() <= 0) return color(0, 1, 1);
 
     u = interval(0, 1).clamp(u);
-    v = 1.0 - interval(0, 1).clamp(v); // image rows run top to bottom
+    v = 1.0 - interval(0, 1).clamp(v);
 
     auto i = int(u * image.width());
     auto j = int(v * image.height());
     auto pixel = image.pixel_data(i, j);
 
     return color(pixel[0], pixel[1], pixel[2]);
+}
+
+color noise_texture::value(double, double, const point3& p) const {
+    return color(.5, .5, .5) * (1 + std::sin(scale * p.z() + 10 * noise.turb(p * feature_scale, 7)));
 }

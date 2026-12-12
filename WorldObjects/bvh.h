@@ -6,7 +6,6 @@
 #include <memory>
 #include <vector>
 
-// Bounding volume hierarchy over a set of hittables.
 class bvh_node : public hittable {
     public:
         bvh_node(hittable_list& list) : bvh_node(list.objects, 0, list.objects.size()) {}

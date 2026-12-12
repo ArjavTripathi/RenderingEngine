@@ -3,10 +3,9 @@
 #include "Ray.h"
 #include "interval.h"
 
-// Axis-aligned bounding box, stored as one interval per axis.
 class aabb {
     public:
-        interval x, y, z; // default-constructed intervals are empty
+        interval x, y, z;
 
         aabb() {}
         aabb(const interval& x, const interval& y, const interval& z);
@@ -18,6 +17,5 @@ class aabb {
         bool hit(const ray& r, interval ray_t) const;
 
     private:
-        // Keeps a degenerate (flat) box from having zero thickness.
         void pad_to_minimums();
 };

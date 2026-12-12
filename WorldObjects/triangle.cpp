@@ -19,12 +19,10 @@ void triangle::set_normals(const vec3& n0, const vec3& n1, const vec3& n2) {
 }
 
 bool triangle::hit(const ray& r, interval rayt, hitRecord& rec) const {
-    auto Q = vertex0; //Using this for clarity, I used Q in my notes rather than vertex0/vertex1/vertex2
+    auto Q = vertex0;
     auto n = cross(vertex1 - vertex0, vertex2 - vertex0).normalize();
 
     auto t = dot(n, Q - r.getOrigin()) / dot(n, r.getDirection());
-
-
 
     const bool isInvalidRayT = (t <= 0 || !rayt.contains(t));
     if (isInvalidRayT) return false;
@@ -56,14 +54,13 @@ bool triangle::hit(const ray& r, interval rayt, hitRecord& rec) const {
 
     vec3 outward_normal = n;
     if (has_normals) {
-        // u, v, w are the barycentric weights of vertex0, vertex1, vertex2.
         outward_normal = (normals[0] * u + normals[1] * v + normals[2] * w).normalize();
     }
     rec.set_face_normal(r, outward_normal);
 
     rec.u = u * us[0] + v * us[1] + w * us[2];
     rec.v = u * vs[0] + v * vs[1] + w * vs[2];
-    rec.mat = mat;
+    rec.mat = mat.get();
 
     return true;
 }

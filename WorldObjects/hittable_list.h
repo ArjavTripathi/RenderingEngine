@@ -18,6 +18,9 @@ class hittable_list : public hittable {
         virtual bool hit(const ray& r, interval rayt, hitRecord& rec) const override;
         virtual aabb bounding_box() const override { return bbox; }
 
+        double pdf_value(const point3& origin, const vec3& direction) const override;
+        vec3 random(const point3& origin) const override;
+
     public:
         std::vector<shared_ptr<hittable>> objects;
 
