@@ -1,35 +1,14 @@
-CXX := c++
-# Default flags (Release)
-CXXFLAGS := -std=c++17 -O2 -Wall -Wextra -MMD -MP -pthread
+.PHONY: all run clean fresh
 
-INCDIRS := Utility Vectors WorldObjects
-CXXFLAGS += $(addprefix -I,$(INCDIRS))
+all:
+	@test -f build/CMakeCache.txt || cmake -B build
+	@cmake --build build -j
 
-TARGET := raytracer
-SOURCES := main.cpp $(wildcard Utility/*.cpp Vectors/*.cpp WorldObjects/*.cpp)
-OBJECTS := $(SOURCES:.cpp=.o)
-DEPS := $(OBJECTS:.o=.d)
-
-.PHONY: all run clean debug release
-
-all: $(TARGET)
-
-# Override flags for debug and build
-debug: CXXFLAGS := -std=c++17 -g -O0 -Wall -Wextra -MMD -MP -pthread $(addprefix -I,$(INCDIRS))
-debug: clean $(TARGET)
-
-release: clean all
-
-$(TARGET): $(OBJECTS)
-	$(CXX) $(CXXFLAGS) -o $@ $^
-
-%.o: %.cpp
-	$(CXX) $(CXXFLAGS) -c $< -o $@
-
-run: $(TARGET)
-	./$(TARGET)
+run: all
+	./build/raytracer $(SPP)
 
 clean:
-	rm -f $(OBJECTS) $(DEPS) $(TARGET) image.png image.hdr
+	@cmake --build build --target clean
 
--include $(DEPS)
+fresh:
+	rm -rf build

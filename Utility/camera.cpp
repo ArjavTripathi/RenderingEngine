@@ -10,9 +10,32 @@
 #include <mutex>
 #include <thread>
 #include <vector>
+#include <OpenImageDenoise/oidn.hpp>
 
 #define STB_IMAGE_WRITE_IMPLEMENTATION
 #include "stb_image_write.h"
+
+void camera::denoise(std::vector<float>& hdr, int width, int height){
+    oidn::DeviceRef device = oidn::newDevice(oidn::DeviceType::CPU);
+    device.commit();
+
+    size_t bytes = hdr.size() * sizeof(float);
+    oidn::BufferRef buffer = device.newBuffer(bytes);
+    buffer.write(0, bytes, hdr.data());
+    oidn::FilterRef filter = device.newFilter("RT");
+    filter.setImage("color", buffer, oidn::Format::Float3, width, height);
+    filter.setImage("output", buffer, oidn::Format::Float3, width, height);
+    filter.set("hdr", true);
+    filter.commit();
+    filter.execute();
+
+    buffer.read(0, bytes, hdr.data());
+    
+
+    const char* message;
+    if (device.getError(message) != oidn::Error::None)
+        std::cerr << "OIDN: " << message << '\n';
+}
 
 color camera::ray_color(const ray& r, int depth, const hittable& world, const hittable* lights) {
     if (depth <= 0) return color(0, 0, 0);
@@ -143,6 +166,8 @@ void camera::render(const hittable& world, std::shared_ptr<hittable> lights) {
     for (auto& t : threads) t.join();
 
     std::clog << "\rDone.                 \n";
+
+    denoise(hdr, image_width, image_height);
 
     write_images(hdr);
 }

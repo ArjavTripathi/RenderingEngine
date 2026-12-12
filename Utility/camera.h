@@ -50,4 +50,5 @@ class camera {
         ray get_ray(int i, int j) const;
         vec3 sample_square() const;
         point3 defocus_disk_sample() const;
+        void denoise(std::vector<float>& hdr, int width, int height);
 };
