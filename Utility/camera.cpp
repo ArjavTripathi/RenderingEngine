@@ -115,6 +115,11 @@ void camera::render(const hittable& world, std::shared_ptr<hittable> lights) {
                     color c = ray_color(r, max_depth, world, lights.get());
                     if (c.x() != c.x() || c.y() != c.y() || c.z() != c.z())
                         continue;
+                    constexpr double max_sample_lum = 10.0;
+                    double lum = luminance(c);
+                    if (lum > max_sample_lum) {
+                        c = c * (max_sample_lum / lum);
+                    }
                     pixel_color = pixel_color + c;
                 }
                 color c = pixel_samples_scale * pixel_color;

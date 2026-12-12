@@ -142,7 +142,7 @@ static void museum(int samples_per_pixel) {
     camera cam;
 
     cam.aspect_ratio      = 3.0 / 2.0;
-    cam.image_width       = 1200;
+    cam.image_width       = 600;
     cam.samples_per_pixel = samples_per_pixel;
     cam.max_depth         = 40;
     cam.env               = make_shared<solid_environment>(color(0, 0, 0));
